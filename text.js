@@ -3,6 +3,10 @@ window.TEXT = (() => {
   const T = {
     fw: ['כך המצלמה פועלת עם גרסה {f}. גרסה ישנה יותר? עדכנו אותה באפליקציה.', 'Так камера работает с прошивкой {f}. Ваша старее? Обновите её в приложении.', 'This is how the camera works with firmware {f}. Yours is older? Update it in the app.'],
     title: ['סימולטור R588 / R688', 'Симулятор R588 / R688', 'R588 / R688 simulator'],
+    page: ['Samsonix R588 / R688: סימולטור מצלמת דרך', 'Samsonix R588 / R688: симулятор видеорегистратора', 'Samsonix R588 / R688: dash camera simulator'],
+    site: ['המצלמות באתר Samsonix', 'Камеры на сайте Samsonix', 'The cameras on the Samsonix site'],
+    manual: ['המדריך', 'Инструкция', 'Manual'],
+    tourSite: ['המצלמות R588 ו־R688 באתר samsonix.co.il', 'Камеры R588 и R688 на сайте samsonix.co.il', 'The R588 and R688 cameras at samsonix.co.il'],
     lede: ['דמו מכה ברכב וראו מה המצלמה מקליטה.', 'Смоделируйте удар и посмотрите, что запишет камера.', 'Simulate an impact and see what the dash cam records.'],
     ign: ['הצתה', 'Зажигание', 'Ignition'],
     on: ['פועלת', 'включено', 'on'],

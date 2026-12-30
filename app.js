@@ -26,6 +26,7 @@
   function place() {
     document.body.classList.toggle('phone1', phone.matches); closePop();
     (phone.matches ? $('more') : document.querySelector('main')).append($('card')); (phone.matches ? $('scene') : document.querySelector('main')).append($('tour'));
+    if (phone.matches) $('more').append($('site')); else document.querySelector('footer').before($('site'));
     screenKey = ''; texts();
   }
   let popFrom = null, popKind = '';
@@ -283,7 +284,7 @@
     const on = $('state').getAttribute('aria-expanded') !== 'true'; $('state').setAttribute('aria-expanded', on);
   };
   function texts() {
-    document.documentElement.lang = ui.lang; document.documentElement.dir = ui.lang === 'he' ? 'rtl' : 'ltr'; document.title = t('title');
+    document.documentElement.lang = ui.lang; document.documentElement.dir = ui.lang === 'he' ? 'rtl' : 'ltr'; document.title = t('page'); $('manual').href = 'https://samsonix.co.il/' + { he: 'r588-manual', ru: 'r588-manual-ru', en: 'en/r588-manual-en' }[ui.lang];
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
     $('fwl').textContent = fwLine();
     for (const b of document.querySelectorAll('.langs button')) b.setAttribute('aria-pressed', b.dataset.lang === ui.lang);
@@ -326,7 +327,7 @@
     $('tour').hidden = !tour; $('tours').hidden = !!tour; if (!tour) return;
     const { def, i } = tour, st = def.steps[i], r = st.result?.(s, tour.mark);
     const shown = !r ? '' : r.clip ? `<div class="res"><img src="${clipFilm(r.clip)}.jpg" alt=""><span><b style="--c:${COLOR[r.clip.folder]}">${t(r.clip.folder)}</b>${t('len')}: <bdi dir="ltr">${mmss(Math.round(r.clip.end - r.clip.start))}</bdi></span></div>` : `<div class="res"><span>${t('offAfter')} <b>${t('about1')}</b></span></div>`;
-    $('tour').innerHTML = `<div class="th2"><b>${t('t_' + tour.name)}</b><i>▶ ${t('auto')}</i><span dir="ltr">${i + 1} / ${def.steps.length}</span>${tour.name === 'battery' ? `<b class="tv" dir="ltr">${s.car.volts.toFixed(1)} V</b>` : ''}${st.speed ? `<em>${t('fast')} <bdi dir="ltr">×${st.speed}</bdi></em>` : ''}</div><progress max="${def.steps.length}" value="${i + 1}"></progress><p>${t(st.k)}</p>${shown}
+    $('tour').innerHTML = `<div class="th2"><b>${t('t_' + tour.name)}</b><i>▶ ${t('auto')}</i><span dir="ltr">${i + 1} / ${def.steps.length}</span>${tour.name === 'battery' ? `<b class="tv" dir="ltr">${s.car.volts.toFixed(1)} V</b>` : ''}${st.speed ? `<em>${t('fast')} <bdi dir="ltr">×${st.speed}</bdi></em>` : ''}</div><progress max="${def.steps.length}" value="${i + 1}"></progress><p>${t(st.k)}</p>${shown}${st.end ? `<a class="tsite" href="https://samsonix.co.il/" target="_blank" rel="noopener">${t('tourSite')}</a>` : ''}
       <div class="tb">${st.end ? '' : btn('pause', tour.paused ? 'go' : 'pause', tour.paused ? 'resume' : 'pause')}${btn('again', 'again', 'again')}${btn('leave', 'x', st.end ? 'finish' : 'skip', st.end ? 'pri' : '')}</div>`;
   }
   $('tours').onclick = (e) => { const b = e.target.closest('[data-tour]'); if (b) playTour(b.dataset.tour); };
